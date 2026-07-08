@@ -33,9 +33,10 @@ const targetClient = (dv.current()['target-client'] || "")
 const searchWord = targetClient.toLowerCase();
 const reportType = (dv.current()['report-type'] || "").trim().toUpperCase();
 
-const validReportTypes = ["FYTD", "YTD", "MTD", "WTD"];
+const validReportTypes = ["FYTD", "LFY", "YTD", "MTD", "WTD"];
 const reportTypeLabels = {
     "FYTD": "Financial year to date",
+    "LFY": "Last financial year",
     "YTD": "Calendar year to date",
     "MTD": "Month to date",
     "WTD": "Week to date"
@@ -49,7 +50,9 @@ if (!searchWord) {
     // 2. Determine the reporting window start/end and a display label based on report-type.
     // All windows run from their natural start through to today ("to date"),
     // not through to the end of the period, so the report never shows an
-    // empty tail for days that haven't happened yet.
+    // empty tail for days that haven't happened yet. LFY is the one exception:
+    // it reports a complete, already-finished financial year, so its end date
+    // is the last day of that year rather than today.
     const today = moment();
     let periodStart, periodEndToDate, periodLabel;
 
@@ -61,6 +64,14 @@ if (!searchWord) {
         periodStart = moment(`${fyStartYear}-07-01`, "YYYY-MM-DD");
         periodEndToDate = today.clone();
         periodLabel = `FY ${fyStartYear}-${fyEndYear}, to date`;
+    } else if (reportType === "LFY") {
+        // The financial year immediately preceding the current one, in full.
+        const currentFyStartYear = today.month() >= 6 ? today.year() : today.year() - 1;
+        const fyStartYear = currentFyStartYear - 1;
+        const fyEndYear = fyStartYear + 1;
+        periodStart = moment(`${fyStartYear}-07-01`, "YYYY-MM-DD");
+        periodEndToDate = moment(`${fyEndYear}-06-30`, "YYYY-MM-DD");
+        periodLabel = `FY ${fyStartYear}-${fyEndYear}`;
     } else if (reportType === "YTD") {
         periodStart = today.clone().startOf('year');
         periodEndToDate = today.clone();

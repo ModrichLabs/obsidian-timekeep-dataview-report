@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] — 2026-07-09
+
+### Added
+
+- `LFY` report type — reports on the complete last (immediately preceding) financial year, e.g. 1 July 2025 to 30 June 2026 when run during FY 2026-2027
+
+[0.3.0]: https://github.com/ModrichLabs/obsidian-timekeep-dataview-report/compare/v0.2.0...v0.3.0
+
 ## [0.2.0] — 2026-06-18
 
 ### Added

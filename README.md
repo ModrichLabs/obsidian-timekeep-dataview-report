@@ -67,16 +67,17 @@ For example, if `target-client` is set to `Acme`, entries named "Acme Corp - Dev
 
 Controls the date range for the report. Supported values:
 
-| Value  | Period                          | Notes                                              |
-| ------ | ------------------------------- | -------------------------------------------------- |
-| `FYTD` | Financial year to date          | Australian financial year: 1 July to 30 June       |
-| `YTD`  | Calendar year to date           | 1 January to today                                 |
-| `MTD`  | Month to date                   | 1st of the current month to today                  |
-| `WTD`  | Week to date                    | Monday of the current week to today (ISO week)     |
+| Value  | Period                          | Notes                                                     |
+| ------ | ------------------------------- | ---------------------------------------------------------- |
+| `FYTD` | Financial year to date          | Australian financial year: 1 July to 30 June                |
+| `LFY`  | Last financial year             | The complete financial year immediately before the current one |
+| `YTD`  | Calendar year to date           | 1 January to today                                          |
+| `MTD`  | Month to date                   | 1st of the current month to today                            |
+| `WTD`  | Week to date                    | Monday of the current week to today (ISO week)               |
 
-All periods run from their start date through to today — they never show future dates.
+All periods run from their start date through to today, and never show future dates — except `LFY`, which reports a complete, already-finished financial year, so it runs through to that year's end date instead.
 
-> **Note:** The `FYTD` period uses the Australian financial year (1 July – 30 June). If your financial year starts on a different date, edit the `FYTD` block in the template to match.
+> **Note:** The `FYTD` and `LFY` periods use the Australian financial year (1 July – 30 June). If your financial year starts on a different date, edit the `FYTD` and `LFY` blocks in the template to match.
 
 ## How it works
 
