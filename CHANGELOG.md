@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] — 2026-08-20
+
+### Fixed
+
+- Default daily notes folder reference corrected from `Daily Notes` to `Daily-Notes` — reports were silently returning zero matches for anyone whose folder doesn't match the hardcoded default, with no error shown
+- README line reference for the `dv.pages()` call corrected to match the current line number
+
+[0.3.1]: https://github.com/ModrichLabs/obsidian-timekeep-dataview-report/compare/v0.3.0...v0.3.1
+
 ## [0.3.0] — 2026-07-09
 
 ### Added

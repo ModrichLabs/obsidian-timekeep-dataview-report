@@ -11,7 +11,7 @@ Set a client name and a reporting period in the note's frontmatter, and the temp
 - [Obsidian](https://obsidian.md/) (desktop or mobile)
 - [Dataview](https://blacksmithgu.github.io/obsidian-dataview/) community plugin
 - [Timekeep](https://github.com/jacobtread/obsidian-timekeep) community plugin
-- Daily notes stored in a folder called `Daily Notes` (the default Obsidian daily-notes location)
+- Daily notes stored in a folder called `Daily-Notes`
 
 ## Installation
 
@@ -82,7 +82,7 @@ All periods run from their start date through to today, and never show future da
 ## How it works
 
 1. The template reads `target-client` and `report-type` from the note's frontmatter
-2. It queries all notes in the `Daily Notes` folder whose file date falls within the selected period
+2. It queries all notes in the `Daily-Notes` folder whose file date falls within the selected period
 3. For each daily note, it uses the Timekeep plugin API to extract timekeep code blocks
 4. It walks the entry tree (including nested sub-entries) looking for names that contain the target client string
 5. Matched entries are totalled and displayed in a table with columns for date, activity description, and hours
@@ -91,7 +91,7 @@ Entries with unclosed timers (no end time) are flagged with a warning and exclud
 
 ## Important notes
 
-- **Daily notes folder:** The template scans a folder called `Daily Notes` (line 82 of the template). If your daily notes live elsewhere, update the folder name in the `dv.pages('"Daily Notes"')` call.
+- **Daily notes folder:** The template scans a folder called `Daily-Notes` (line 92 of the template). If your daily notes live elsewhere, update the folder name in the `dv.pages('"Daily-Notes"')` call.
 - **Date detection:** Daily notes must have a date that Dataview can detect — typically an ISO date in the filename (e.g. `2026-06-18`). Notes without a detectable date are silently skipped.
 - **Entry naming:** For entries to appear in the report, your Timekeep entry names must contain the `target-client` value. Name your timekeep entries consistently with the client's name.
 

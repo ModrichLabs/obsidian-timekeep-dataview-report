@@ -89,7 +89,7 @@ if (!searchWord) {
     }
 
     // 3. Find and filter notes falling strictly within the selected period-to-date window
-    const pages = dv.pages('"Daily Notes"').where(p => {
+    const pages = dv.pages('"Daily-Notes"').where(p => {
         if (!p.file.day) return false;
         // file.day is already a Luxon DateTime — use its own ISO date rather than
         // re-stringifying and re-parsing, which is fragile across Dataview versions.
